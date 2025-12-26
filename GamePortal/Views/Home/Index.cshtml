@@ -1,0 +1,61 @@
+﻿@model IEnumerable<GamePortal.Models.Post>
+@{
+    ViewData["Title"] = "Головна";
+}
+
+@* Великий банер (Hero Section) *@
+<div class="p-5 mb-4 bg-dark text-white rounded-3 shadow" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center;">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-info">Ласкаво просимо до GamePortal!</h1>
+        <p class="col-md-8 fs-4">Ваш головний ресурс для ігрових новин, оглядів та спільноти.</p>
+        <a asp-controller="Posts" asp-action="Index" class="btn btn-info btn-lg px-4 fw-bold">Читати новини</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-fire text-danger"></i> Останні публікації</h2>
+        <a asp-controller="Posts" asp-action="Index" class="text-decoration-none">Переглянути всі →</a>
+    </div>
+
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var post in Model.Take(3))
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        @if (!string.IsNullOrEmpty(post.ImageUrl))
+                        {
+                            <img src="@post.ImageUrl" class="card-img-top" style="height: 180px; object-fit: cover;" alt="@post.Title">
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">@post.Title</h5>
+                            <p class="card-text text-muted small mb-2">
+                                <i class="bi bi-calendar3"></i> @post.CreatedAt.ToString("dd.MM.yyyy")
+                            </p>
+                
+                            <div class="card-text text-secondary">
+                                @{
+                                    var dText = System.Net.WebUtility.HtmlDecode(post.Content ?? "");
+                                    var pText = System.Text.RegularExpressions.Regex.Replace(dText, "<.*?>", string.Empty);
+                                    var sText = pText.Length > 120 ? pText.Substring(0, 120) + "..." : pText;
+                                }
+                                @sText
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3">
+                            <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.Id" class="btn btn-outline-primary btn-sm w-100">Читати новину</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">Публікацій поки немає.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,61 @@
+﻿@model GamePortal.Models.Post
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid rounded shadow mb-4 w-100" style="max-height: 450px; object-fit: cover;" alt="@Model.Title">
+            }
+
+            <article class="p-4 p-md-5 mb-4 bg-white rounded shadow-sm border">
+                <header class="mb-4">
+                    <h1 class="display-4 fw-bold text-dark">@Model.Title</h1>
+                    <div class="text-muted d-flex gap-3">
+                        <span><i class="bi bi-calendar"></i> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                        <span><i class="bi bi-eye"></i> @Model.ViewCount переглядів</span>
+                        @if (!string.IsNullOrEmpty(Model.Category))
+                        {
+                            <span class="badge bg-primary">@Model.Category</span>
+                        }
+                    </div>
+                </header>
+
+                <hr />
+
+                <div class="post-text-content" style="overflow-wrap: break-word;">
+                    @Html.Raw(Model.Content)
+                </div>
+
+                <hr class="mt-5" />
+
+                <div class="mt-4 d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Назад до списку
+                    </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning text-white">
+                            <i class="bi bi-pencil"></i> Редагувати
+                        </a>
+                    }
+                </div>
+            </article>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Стилі для того, щоб текст з редактора виглядав гарно */
+    .post-text-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+    .post-text-content blockquote {
+        border-left: 5px solid #dee2e6;
+        padding-left: 15px;
+        color: #6c757d;
+        font-style: italic;
+    }
+</style>
